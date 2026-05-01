@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samuele Rossi - Assistenza PC & iPhone Arezzo (2026)</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome per Icone -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* Light Mode Variables */
+            --bg-body: #ffffff;
+            --bg-section: #f8f9fa;
+            --bg-card: rgba(255, 255, 255, 0.7);
+            --text-main: #212529;
+            --text-muted: #6c757d;
+            --primary: #0056b3;
+            --secondary: #00a8e8;
+            --accent: #e9ecef;
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+            --header-bg: rgba(255, 255, 255, 0.8);
+            --error: #dc3545;
+            --success: #28a745;
+            --warning-bg: #fff3cd;
+            --warning-text: #856404;
+        }
+
+        [data-theme="dark"] {
+            /* Dark Mode Variables */
+            --bg-body: #0b0e14;
+            --bg-section: #12161f;
+            --bg-card: rgba(20, 25, 35, 0.6);
+            --text-main: #f8f9fa;
+            --text-muted: #a0aab8;
+            --primary: #3391ff;
+            --secondary: #00d4ff;
+            --accent: #1c222d;
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+            --header-bg: rgba(11, 14, 20, 0.8);
+            --warning-bg: #2c2510;
+            --warning-text: #ffecb5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-main);
+            background-color: var(--bg-body);
+            scroll-behavior: smooth;
+            transition: background-color 0.4s ease, color 0.4s ease;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        /* Header & Theme Switcher */
+        header {
+            background: var(--header-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .status-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        .led {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        .led-red { background-color: var(--error); box-shadow: 0 0 8px var(--error); }
+        .led-green { background-color: var(--success); box-shadow: 0 0 8px var(--success); }
+
+        @keyframes pulse {
+            0% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .header-tools {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .theme-toggle {
+            background: var(--accent);
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            cursor: pointer;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(15deg);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: radial-gradient(circle at top right, var(--secondary), transparent 40%),
+                        radial-gradient(circle at bottom left, var(--primary), transparent 40%);
+            padding: 140px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            margin-bottom: 25px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 45px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 16px 32px;
+            border-radius: 16px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-whatsapp { background-color: #25d366; color: white; }
+        .btn-whatsapp:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3); }
+
+        .btn-email { background-color: var(--primary); color: white; }
+        .btn-email:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0, 86, 179, 0.3); }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: var(--glass-shadow);
+            transition: all 0.4s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--secondary);
+        }
+
+        /* Chi Sono Section */
+        .about { background-color: var(--bg-section); }
+        .about-content { text-align: center; max-width: 800px; margin: 0 auto; }
+        
+        .redi-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(90deg, #ff3d00, #ff9100);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 100px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(255, 61, 0, 0.3);
+        }
+
+        .age-badge {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--primary);
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .service-card i {
+            font-size: 3rem;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Workflow Section */
+        .workflow { background-color: var(--bg-section); }
+        .workflow-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+            position: relative;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-num {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            margin: 0 auto 20px;
+            font-size: 1.2rem;
+        }
+
+        /* Warning Box */
+        .warning-box {
+            background-color: var(--warning-bg);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 60px;
+            color: var(--warning-text);
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            border: 1px solid rgba(255, 236, 181, 0.2);
+        }
+
+        /* Contatti & Copy Function */
+        .contact-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+            margin-top: 40px;
+        }
+
+        .copy-container {
+            position: relative;
+        }
+
+        .btn-copy {
+            background: var(--accent);
+            color: var(--text-main);
+            border: 1px solid var(--glass-border);
+            padding: 18px 35px;
+            border-radius: 18px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-copy:active { transform: scale(0.95); }
+
+        .copy-feedback {
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--success);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .copy-feedback.show { opacity: 1; }
+
+        .spam-notice {
+            background: #fdeaea;
+            color: #c53030;
+            padding: 25px;
+            border-radius: 20px;
+            font-weight: 700;
+            border: 1px solid #feb2b2;
+            max-width: 800px;
+            margin: 0 auto 40px;
+        }
+
+        [data-theme="dark"] .spam-notice {
+            background: #2d1616;
+            color: #feb2b2;
+            border-color: #742a2a;
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        footer {
+            background: var(--bg-section);
+            padding: 60px 0;
+            text-align: center;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        @media (max-width: 768px) {
+            section { padding: 60px 0; }
+            .hero h1 { font-size: 2.8rem; }
+            .workflow-steps { gap: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo-container">
+                    <div class="logo">Samuele Rossi</div>
+                    <div id="status-container" class="status-badge">
+                        <span id="status-led" class="led"></span>
+                        <span id="status-text">Verifica stato...</span>
+                    </div>
+                </div>
+                <div class="header-tools">
+                    <button class="theme-toggle" id="theme-toggle" title="Cambia Tema">
+                        <i class="fas fa-moon" id="theme-icon"></i>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1 class="reveal">Assistenza Software<br><span style="color: var(--secondary)">PC e iPhone</span></h1>
+                <p class="reveal">Risolvo i problemi del tuo dispositivo con onestà, trasparenza e la competenza di chi ama la tecnologia dal primo giorno.</p>
+                <div class="cta-buttons reveal">
+                    <a href="https://wa.me/393516348037" class="btn btn-whatsapp" target="_blank">
+                        <i class="fab fa-whatsapp"></i> WhatsApp
+                    </a>
+                    <a href="mailto:samuele.rossi2408@gmail.com" class="btn btn-email">
+                        <i class="far fa-envelope"></i> Email
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chi Sono Section -->
+        <section class="about" id="chi-sono">
+            <div class="container">
+                <div class="about-content">
+                    <div class="redi-badge reveal">
+                        <i class="fas fa-graduation-cap"></i> Studente Liceo "F. Redi" Arezzo
+                    </div>
+                    <h2 class="reveal" style="margin-bottom: 20px;">Chi Sono</h2>
+                    <div id="age-container" class="age-badge reveal">Caricamento...</div>
+                    <p class="reveal">
+                        Mi chiamo Samuele Rossi, studio Scienze Applicate ad Arezzo e sono un appassionato di informatica a 360 gradi.
+                        Offro un servizio genuino e trasparente: niente "scam", solo soluzioni reali basate su studio e curiosità costante.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Come Funziona Section -->
+        <section class="workflow">
+            <div class="container">
+                <h2 class="reveal" style="text-align: center;">Come Funziona</h2>
+                <div class="workflow-steps">
+                    <div class="step reveal">
+                        <div class="step-num">1</div>
+                        <h3>Contatto</h3>
+                        <p>Mi scrivi su WhatsApp o Email spiegando il problema che riscontri.</p>
+                    </div>
+                    <div class="step reveal">
+                        <div class="step-num">2</div>
+                        <h3>Diagnosi</h3>
+                        <p>Analizzo il bug o il virus gratuitamente per capire come intervenire.</p>
+                    </div>
+                    <div class="step reveal">
+                        <div class="step-num">3</div>
+                        <h3>Risoluzione</h3>
+                        <p>Risolvo il problema e paghi solo a lavoro finito e funzionante.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Servizi Section -->
+        <section class="services" id="servizi">
+            <div class="container">
+                <h2 class="reveal" style="text-align: center; margin-bottom: 50px;">Cosa Faccio</h2>
+                <div class="services-grid">
+                    <div class="glass-card service-card reveal">
+                        <i class="fas fa-user-shield"></i>
+                        <h3>Sicurezza</h3>
+                        <p>Rimozione totale di virus, malware e adware invasivi dal tuo sistema Windows.</p>
+                    </div>
+                    <div class="glass-card service-card reveal">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <h3>Performance</h3>
+                        <p>Ottimizzazione software per velocizzare PC lenti e liberare memoria preziosa.</p>
+                    </div>
+                    <div class="glass-card service-card reveal">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h3>iOS & Windows</h3>
+                        <p>Configurazione software e risoluzione bug su sistemi operativi Apple e Microsoft.</p>
+                    </div>
+                </div>
+
+                <div class="warning-box reveal">
+                    <i class="fas fa-tools" style="font-size: 2rem;"></i>
+                    <div>
+                        <strong>DISCLAIMER HARDWARE:</strong> Non mi occupo di interventi fisici. Non apro computer e non sostituisco componenti (schermi, batterie, RAM fisiche).
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tariffe Section -->
+        <section class="info">
+            <div class="container">
+                <div class="services-grid">
+                    <div class="glass-card reveal">
+                        <h3 style="color: var(--primary); margin-bottom: 15px;">Tariffe</h3>
+                        <p style="font-size: 2rem; font-weight: 800;">15€ - 20€ <span style="font-size: 1rem; opacity: 0.6;">/ora</span></p>
+                        <p style="margin-top: 10px; font-size: 0.9rem;">Minimo garantito di 1 ora per l'intervento.</p>
+                    </div>
+                    <div class="glass-card reveal">
+                        <h3 style="color: var(--primary); margin-bottom: 15px;">Area Operativa</h3>
+                        <p>Assistenza <strong>remota</strong> ovunque o <strong>di persona</strong> ad Arezzo e dintorni.</p>
+                        <p style="margin-top: 10px; font-size: 0.9rem;">Servizio rivolto principalmente a privati.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contatti Section -->
+        <section class="contact" id="contatti">
+            <div class="container">
+                <div class="spam-notice reveal">
+                    <i class="fas fa-exclamation-circle"></i> ATTENZIONE: Non rispondo a chiamate da numeri sconosciuti. Contattami ESCLUSIVAMENTE tramite messaggio WhatsApp o Email.
+                </div>
+                
+                <div class="contact-methods">
+                    <div class="copy-container reveal">
+                        <div class="copy-feedback" id="copy-feedback">Copiato!</div>
+                        <button class="btn-copy" id="copy-btn">
+                            <i class="fas fa-phone-alt"></i> <span id="phone-text">Clicca per il numero</span>
+                        </button>
+                    </div>
+                    <div class="reveal">
+                        <a href="mailto:samuele.rossi2408@gmail.com" class="btn btn-email">
+                            <i class="far fa-envelope"></i> samuele.rossi2408@gmail.com
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Samuele Rossi - Arezzo. Tutti i diritti riservati.</p>
+            <p style="opacity: 0.6; font-size: 0.8rem; margin-top: 10px;">Modern Web Experience v2.0</p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Dark Mode Logic
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const html = document.documentElement;
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            html.setAttribute('data-theme', newTheme);
+            themeIcon.className = newTheme === 'light' ? 'fas fa-moon' : 'fas fa-sun';
+            localStorage.setItem('theme', newTheme);
+        });
+
+        // 2. Età Dinamica
+        function calculateAge(birthDateString) {
+            const today = new Date();
+            const birthDate = new Date(birthDateString);
+            let age = today.getFullYear() - birthDate.getFullYear();
+            const m = today.getMonth() - birthDate.getMonth();
+            if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) age--;
+            return age;
+        }
+        document.getElementById('age-container').innerText = `Ho ${calculateAge("2010-08-24")} anni`;
+
+        // 3. Status Scolastico
+        function updateStatus() {
+            const now = new Date();
+            const day = now.getDay(); // 0 = Domenica, 1 = Lunedì... 6 = Sabato
+            const hour = now.getHours();
+            const led = document.getElementById('status-led');
+            const text = document.getElementById('status-text');
+
+            // Lun-Sab, 08:00 - 13:00
+            if (day >= 1 && day <= 6 && hour >= 8 && hour < 13) {
+                led.className = 'led led-red';
+                text.innerText = 'A scuola - Solo messaggi';
+            } else {
+                led.className = 'led led-green';
+                text.innerText = 'Disponibile ora';
+            }
+        }
+        updateStatus();
+        setInterval(updateStatus, 60000);
+
+        // 4. Copy Phone Logic
+        const copyBtn = document.getElementById('copy-btn');
+        const phoneText = document.getElementById('phone-text');
+        const feedback = document.getElementById('copy-feedback');
+        const realNumber = "+39 351 634 80 37";
+        let isRevealed = false;
+
+        copyBtn.addEventListener('click', () => {
+            if (!isRevealed) {
+                phoneText.innerText = realNumber;
+                isRevealed = true;
+            } else {
+                navigator.clipboard.writeText(realNumber.replace(/\s/g, ''));
+                feedback.classList.add('show');
+                setTimeout(() => feedback.classList.remove('show'), 2000);
+            }
+        });
+
+        // 5. Scroll Reveal
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal(); // Initial check
+    </script>
+</body>
+</html>
